@@ -13,7 +13,7 @@ _The FAQ is not finished - pictures are missing_
 * [If the best solution can’t ever be reached then how long should I wait?](#how-long)
 * [Why some blue colors get violet during conversion?](#blue)
 * [Why the knoll dithering is so slow?](#knoll)
-* [Why to use more solutions with /s parameter? How many should I use?](solutions)
+* [Why to use more solutions with /s parameter? How many should I use?](#solutions)
 * [Are there any bugs known?](#bugs)
 * [How to report bugs?](#reporting)
 

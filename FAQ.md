@@ -1,3 +1,5 @@
+_The FAQ is not finished - pictures are missing_
+
 * [What the converter does?](#what-does)
 * [Why the converter works so slowly?](#slow)
 * [But why the converter works so slow, if it works so fast?](#slow2)

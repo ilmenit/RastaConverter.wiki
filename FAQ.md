@@ -19,7 +19,7 @@ _The FAQ is not finished - pictures are missing_
 
 <a name="wiki-what-does"></a>
 ## What the converter does?
-The converter tries to solve some complex optimization problem: to write a [Kernel Program](http://www.atariarchives.org/dere/chapt05.php#H5_7) that executed by [6502 CPU] (http://en.wikipedia.org/wiki/MOS_Technology_6502) and [ANTIC] http://en.wikipedia.org/wiki/ANTIC will show the best picture possible on [8bit Atari computer](http://en.wikipedia.org/wiki/Atari_8-bit_family).
+The converter tries to solve some complex optimization problem: to write a [Kernel Program](http://www.atariarchives.org/dere/chapt05.php#H5_7) that executed by [6502 CPU] (http://en.wikipedia.org/wiki/MOS_Technology_6502) and [ANTIC](http://en.wikipedia.org/wiki/ANTIC) will show the best picture possible on [8bit Atari computer](http://en.wikipedia.org/wiki/Atari_8-bit_family).
 
 <a name="wiki-slow"></a>
 ## Why the converter works so slowly?

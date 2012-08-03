@@ -53,7 +53,7 @@ Are you really, really sure that this is possible? Even simple pictures can have
 <a name="wiki-low-color"></a>
 ## But the picture I have is low-color and trivial. The converter should give a results in seconds!
 
-Low amount of colors does not mean that it is trivial to set them. The CPU and ANTIC timing is complex and there is only a few CPU registers the can be used to set sprite and color registers. Are you really, really sure that it is possible? If yes, then I have a bad news: RastaConverter works in a nondeterministic way that was explained before. It is not created to [brute-force](http://en.wikipedia.org/wiki/Brute-force_search) simple pictures, because they rarely happen in reality and "so simple pictures" are usually not that simple. There is however a special case of pictures with less than 5 colors handled and the output should be given instantly.
+Low amount of colors does not mean that it is trivial to set them. The CPU and ANTIC timing is complex and there are only 3 CPU registers the can be used to set sprite and color registers. Are you really that conversion is trivial or even possible? If yes, then I have a bad news: RastaConverter works in a nondeterministic way that was explained before. It is not created to [brute-force](http://en.wikipedia.org/wiki/Brute-force_search) simple pictures, because they rarely happen in reality and "so simple pictures" are usually not that simple. There is however a special case of pictures with less than 5 colors handled and the output should be given instantly.
 
 <a name="wiki-genetic"></a>
 ## Why don't you use some other algorithm like [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm)?

@@ -23,7 +23,7 @@ The converter tries to solve some complex optimization problem: to write a [Kern
 <a name="wiki-slow"></a>
 ## Why the converter works so slowly?
 
-Well... It does not work slowly. It works fast considering problem complexity. Straight brute-force algorithm to find optimal solution would require to test about [805^4080](http://www.atariage.com/forums/topic/156160-quantizator/page__st__575#entry2548993) combinations. 
+Well... It does not work slowly. It works fast considering the problem complexity. Straight brute-force algorithm to find the optimal solution would require to test about [805^4080](http://www.atariage.com/forums/topic/156160-quantizator/page__st__575#entry2548993) combinations. 
 The code is already quite optimized. The current version works ~1000 times faster than the first version.
 
 <a name="wiki-slow2"></a>

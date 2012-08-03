@@ -1,5 +1,3 @@
-_The FAQ is not finished - pictures are missing_
-
 * [What the converter does?](#what-does)
 * [Why the converter works so slowly?](#slow)
 * [But why the converter works so slow, if it works so fast?](#slow2)
@@ -82,10 +80,43 @@ As long as you want :-) I usually stop the conversion when I don’t see any vis
 <a name="wiki-blue"></a>
 ## Why some blue colors get violet during conversion?
 
+Example
+
+<table>
+    <tr>
+        <td>Input</td><td>Destination picture</td>
+    </tr>
+    <tr>
+        <td>
+        <img src="https://raw.github.com/ilmenit/RastaConverter/master/wiki/zx.PNG"/>
+        </td>
+        <td>
+        <img src="https://raw.github.com/ilmenit/RastaConverter/master/wiki/zx-ciede.png"/>
+        </td>
+    </tr>
+</table>
+
 This is because of the default [color distance](http://en.wikipedia.org/wiki/Color_difference) metric CIEDE2000. It is chosen to be default, because Atari palette does not have linear spread over color space and with other distance metrics (YUV or Euclidian) too many pictures get converted to gray.
-If your picture gets violet instead of blue then use a different color distance for the preprocess f.e. /predistance=yuv
+If your picture gets violet instead of blue then use a different color distance for the preprocess f.e. /predistance=yuv:
+
+![zx-yuv](https://raw.github.com/ilmenit/RastaConverter/master/wiki/zx-yuv.png)
+
+Basically if a picture is high-contrast one or colors are well saturated, then use /predistance=yuv.
 
 Look how the colors get converted to Atari palette with different color distance metrics:
+
+Original file
+
+![Original](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col.png)
+
+CIEDE2000:
+![CIEDE2000](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-ciede.png)
+
+Euclidian RGB:
+![Euclid](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-euclid.png)
+
+YUV:
+![YUV](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-yuv.png)
 
 <a name="wiki-knoll"></a>
 ## Why the [knoll dithering](http://bisqwit.iki.fi/story/howto/dither/jy/#PatternDitheringThePatentedAlgorithmUsedInAdobePhotoshop) is so slow?

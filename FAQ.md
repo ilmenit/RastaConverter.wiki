@@ -29,7 +29,7 @@ The code is already quite optimized. The current version works ~1000 times faste
 <a name="wiki-slow2"></a>
 ## But why the converter works so slow, if it works so fast?
 
-Because the problem is not trivial. All proposed and tested simple ideas (like assign the most common colors to playfield colors and the rest to the sprites) cause very bad results comparing to what can be achieved. Those simple ideas are already implemented in the converter as initialization and optimization heuristics.
+Because the problem is not trivial. All proposed and tested simple ideas (like assign the most common colors to playfield colors and the rest to the sprites) give very bad results comparing to what can be achieved. Those simple ideas are already implemented in the converter as initialization and optimization heuristics.
 
 To understand the problem complexity you need to understand how the 8Bit Atari works, how it creates the screen, how many cycles are used by 6502, how many color and general purpose registers are available, how the sprites priority works, how the sprites multiplication works, how many color cycles ANTIC steals etc.
 

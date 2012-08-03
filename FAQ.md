@@ -32,14 +32,14 @@ The code is already quite optimized. The current version works ~1000 times faste
 
 Because the problem is not trivial. All proposed and tested simple ideas (like assign the most common colors to playfield colors and the rest to the sprites) cause very bad results comparing to what can be achieved. Those simple ideas are already implemented in the converter as initialization and optimization heuristics.
 
-To understand the problem complexity you need to understand how the 8Bit Atari works, how it creates the screen, how many cycles are used by 6502, how many color and general purpose registers are available, how the sprites priority works, how the sprites multiplication works, how many color cycles steals ANTIC etc.
+To understand the problem complexity you need to understand how the 8Bit Atari works, how it creates the screen, how many cycles are used by 6502, how many color and general purpose registers are available, how the sprites priority works, how the sprites multiplication works, how many color cycles ANTIC steals etc.
 
-The problem is probably as hard as some [NP-complete]( http://en.wikipedia.org/wiki/NP-complete) problems and the size of the problem is big.
+The problem is probably as hard as some [NP-complete]( http://en.wikipedia.org/wiki/NP-complete) problems and the size of the problem is big here.
 
 <a name="wiki-different-output"></a>
 ## Why the converter generates different output each time?
 
-The algorithm used [Late Acceptance Hill Climbing](http://www.cs.nott.ac.uk/~yxb/LAHC/) is not deterministic and does not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best. Why it is not deterministic? Because the [search space]( http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most of the cases it is not possible to tell in reasonable time what is the best solution. Therefore algorithm is able to search only through some part of the search space and each time you run the algorithm it search different area.
+The [Late Acceptance Hill Climbing](http://www.cs.nott.ac.uk/~yxb/LAHC/) algorithm used in the converter is nondeterministic and does not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best. Why it is not deterministic? Because the [search space]( http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most of the cases it is not possible to tell in reasonable time what is the best solution. Therefore algorithm is able to search only through some part of the search space and each time you run the algorithm it tries a different area.
 
 <a name="wiki-simple-pics"></a>
 ## Why the converter is not able to convert even simple pictures from other 8 bit computers?
@@ -54,7 +54,7 @@ Are you really, really sure that this is possible? Even simple pictures can have
 <a name="wiki-low-color"></a>
 ## But the picture I have is low-color and trivial. The converter should give a results in seconds!
 
-Low amount of colors does not mean that it is trivial to set them. The CPU and ANTIC timing is complex and there is only a few registers the can be used. Are you really, really sure that it is possible? If yes, then I have a bad news: RastaConverter works in a non-deterministic way that was explained before. It is not created to [brute-force](http://en.wikipedia.org/wiki/Brute-force_search) simple pictures, because they rarely happen in reality and "so simple pictures" are usually not that simple. There is however a special case of pictures with less than 5 colors handled and the output should be given instantly.
+Low amount of colors does not mean that it is trivial to set them. The CPU and ANTIC timing is complex and there is only a few registers the can be used. Are you really, really sure that it is possible? If yes, then I have a bad news: RastaConverter works in a nondeterministic way that was explained before. It is not created to [brute-force](http://en.wikipedia.org/wiki/Brute-force_search) simple pictures, because they rarely happen in reality and "so simple pictures" are usually not that simple. There is however a special case of pictures with less than 5 colors handled and the output should be given instantly.
 
 <a name="wiki-genetic"></a>
 ## Why don't you use some other algorithm like [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm)?
@@ -77,7 +77,7 @@ The project is open source, so feel free to contribute.
 <a name="wiki-how-long"></a>
 ## If the best solution can’t ever be reached then how long should I wait?
 
-As long as you want :-) I usually stop the convertion when I don’t see any visible improvements for a longer time. Sometimes it takes 2 million iterations, sometimes even 500 million – depending on a picture.
+As long as you want :-) I usually stop the conversion when I don’t see any visible improvements for a longer time. Sometimes it takes 2 million iterations, sometimes even 500 million – depending on a picture.
 
 <a name="wiki-blue"></a>
 ## Why some blue colors get violet during conversion?
@@ -88,9 +88,9 @@ If your picture gets violet instead of blue then use a different color distance 
 Look how the colors get converted to Atari palette with different color distance metrics:
 
 <a name="wiki-knoll"></a>
-## Why the knoll dithering is so slow?
+## Why the [knoll dithering](http://bisqwit.iki.fi/story/howto/dither/jy/#PatternDitheringThePatentedAlgorithmUsedInAdobePhotoshop) is so slow?
 
-It is slow, because the algorithm is slow. It gets much slower with CIEDE2000 distance metric, which is [complex to calculate]( http://en.wikipedia.org/wiki/Color_difference#CIEDE2000).
+It is slow, because the algorithm is slow :-) It gets much slower with CIEDE2000 distance metric, which is [complex to calculate]( http://en.wikipedia.org/wiki/Color_difference#CIEDE2000).
 
 <a name="wiki-solutions"></a>
 ## Why to use more solutions with /s parameter? How many should I use?
@@ -104,7 +104,7 @@ Reasonable value for /s is 1000 to 10000.
 There are a few reasons for that:
 * Amount of available colors to be used at one time is very low on Atari and colors cannot be set everywhere whey they are needed because of CPU and ANTIC timing. The converter sometimes "reserves" a color for further usage or places a sprites in previous line, where it is not really needed. All of this is kept when it may improve global picture quality.
 * The sprites width used is quadruple to cover more area. RastaConverter does not support sprites with lower width. Because of sprites priority it is not always possible to cover part of a sprite with the best color.
-* Best areas to cover with more details are not the same for a human eye and for a computer. Computer works on the color distance while humans prefer to see more details for example on faces on images, small but important objects, center of the picture, objects in the first plan etc. Use the /details mask to choose where to put details.
+* Best areas to cover with more details are not the same for a human eye and for a computer. Computer works on the color distance while humans prefer to see more details for example on faces, small but important objects, center of a picture, objects in the first plan etc. Use the /details mask to choose where do you want to have details.
 
 <a name="wiki-bugs"></a>
 ## Are there any bugs known?

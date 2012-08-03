@@ -7,7 +7,7 @@
 * [But the picture I have is low-color and trivial. The converter should give a results in seconds!](#low-color)
 * [Why don't you use some other algorithm like genetic algorithm?](#genetic)
 * [Can you write a version that will use multiple threads, CUDA, open-CL, OpenMP, LibGlass, Cloud computing etc.?](#cuda)
-* [Why the converter does not use character mode to get one extra color?](#charmode)
+* [Why the converter does not use character mode to get one extra color? Or interlace? Or hires?](#charmode)
 * [What are the -src , -dst and output pictures?](#src-dst)
 * [If the best solution can’t ever be reached then how long should I wait?](#how-long)
 * [Why some blue colors get violet during conversion?](#blue)
@@ -67,9 +67,9 @@ Yes, I can, but I have probably more interesting things to do ;-)
 The project is open source, so feel free to contribute.
 
 <a name="wiki-charmode"></a>
-## Why the converter does not use character mode to get one extra color?
+## Why the converter does not use character mode to get one extra color? Or interlace? Or hires?
 
-Because it is not implemented. Feel free to contribute, but you should know in advance that a proper implementation will not be easy.
+Because it is not implemented. Feel free to contribute, but you should know in advance that proper implementation will not be easy.
 
 <a name="wiki-src-dst"></a>
 ## What are the -src , -dst and output pictures?

@@ -110,12 +110,15 @@ Original file
 ![Original](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col.png)
 
 CIEDE2000:
+
 ![CIEDE2000](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-ciede.png)
 
 Euclidian RGB:
+
 ![Euclid](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-euclid.png)
 
 YUV:
+
 ![YUV](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-yuv.png)
 
 <a name="wiki-knoll"></a>

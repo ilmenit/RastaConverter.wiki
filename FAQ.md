@@ -13,6 +13,7 @@
 * [Why some blue colors get violet during conversion?](#blue)
 * [Why the knoll dithering is so slow?](#knoll)
 * [Why to use more solutions with /s parameter? How many should I use?](#solutions)
+* [How many different colors in line can we have?](#col_no)
 * [Are there any bugs known?](#bugs)
 * [How to report bugs?](#reporting)
 
@@ -145,6 +146,12 @@ There are a few reasons for that:
 * Amount of available colors to be used at one time is very low on Atari and colors cannot be set everywhere whey they are needed because of CPU and ANTIC timing. The converter sometimes "reserves" a color for further usage or places a sprites in previous line, where it is not really needed. All of this is kept when it may improve global picture quality.
 * The sprites width used is quadruple to cover more area. RastaConverter does not support sprites with lower width. Because of sprites priority it is not always possible to cover part of a sprite with the best color.
 * Best areas to cover with more details are not the same for a human eye and for a computer. Computer works on the color distance while humans prefer to see more details for example on faces, small but important objects, center of a picture, objects in the first plan etc. Use the /details mask to choose where do you want to have details.
+* The algorithm stucked in [local optimum](http://en.wikipedia.org/wiki/Local_optimum) and is not able to find a better solution. [Rerun](#different-output) it again or try larger number of solutions with /s parameter.
+
+<a name="wiki-col_no"></a>
+## How many different colors in line can we have?
+
+RastaConverter does midline changes of colour/sprite registers. You can have up to 7 changes in line. With initial set of colours (4 playfield, 4 players) you can have up to 15 colours in line. The number is not constant and depends on a picture (colors in previous and next lines, position of colors on the screen). Usually you can have 5 to 13 colours in line. Therefore reducing number of colors in lines f.e. to 8 would work only for some pictures, for others giving much worse output.
 
 <a name="wiki-bugs"></a>
 ## Are there any bugs known?

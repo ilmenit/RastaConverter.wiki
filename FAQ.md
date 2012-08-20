@@ -15,7 +15,6 @@
 * [Why to use more solutions with /s parameter? How many should I use?](#solutions)
 * [Why the converter produces outputs with banding and visible horizontal lines?](#banding)
 * [How many different colors in line can we have?](#col_no)
-* [Are there any bugs known?](#bugs)
 * [How to report bugs?](#reporting)
 
 <a name="wiki-what-does"></a>
@@ -153,12 +152,6 @@ There are a few reasons for that:
 ## How many different colors in line can we have?
 
 RastaConverter does midline changes of colour/sprite registers. You can have up to 7 changes in line. With initial set of colours (4 playfield, 4 players) you can have up to 15 colours in line. The number is not constant and depends on a picture (colors in previous and next lines, position of colors on the screen). Usually you can have 5 to 13 colours in line. Therefore reducing number of colors in lines f.e. to 8 would work only for some pictures, for others giving much worse output.
-
-<a name="wiki-bugs"></a>
-## Are there any bugs known?
-
-Yes. The first one is with the sprite repositioning. The second is (probably) with optimization cache.
-Both are visible as an output image being different from what you see when you execute a generated program.
 
 <a name="wiki-reporting"></a>
 ## How to report bugs?

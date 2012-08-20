@@ -13,6 +13,7 @@
 * [Why some blue colors get violet during conversion?](#blue)
 * [Why the knoll dithering is so slow?](#knoll)
 * [Why to use more solutions with /s parameter? How many should I use?](#solutions)
+* [Why the converter produces outputs with banding and visible horizontal lines?](#banding)
 * [How many different colors in line can we have?](#col_no)
 * [Are there any bugs known?](#bugs)
 * [How to report bugs?](#reporting)

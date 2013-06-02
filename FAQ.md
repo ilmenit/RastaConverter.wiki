@@ -113,20 +113,19 @@ Basically if a picture is high-contrast one or colors are well saturated, then u
 Look how the colors get converted to Atari palette with different color distance metrics:
 
 Original file
-
 ![Original](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col.png)
 
 CIEDE2000:
-
 ![CIEDE2000](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-ciede.png)
 
 Euclidian RGB:
-
 ![Euclid](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-euclid.png)
 
 YUV:
-
 ![YUV](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-yuv.png)
+
+CIE94:
+![CIE94](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-cie94.png)
 
 <a name="wiki-knoll"></a>
 ## Why the [knoll dithering](http://bisqwit.iki.fi/story/howto/dither/jy/#PatternDitheringThePatentedAlgorithmUsedInAdobePhotoshop) is so slow?

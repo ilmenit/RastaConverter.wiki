@@ -39,7 +39,7 @@ The problem is probably as hard as some [NP-complete]( http://en.wikipedia.org/w
 <a name="wiki-different-output"></a>
 ## Why the converter generates different output each time?
 
-The [Late Acceptance Hill Climbing](http://www.cs.nott.ac.uk/~yxb/LAHC/) algorithm used in the converter is nondeterministic and does not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best. Why it is not deterministic? Because the [search space]( http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most of the cases it is not possible to tell in reasonable time what is the best solution. Therefore algorithm is able to search only through some part of the search space and each time you run the algorithm it tries a different area.
+The [Diversified Late Acceptance Search](https://doi.org/10.1007/978-3-030-03991-2_29) algorithm used in the converter is nondeterministic and does not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best. Why it is not deterministic? Because the [search space](http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most of the cases it is not possible to tell in reasonable time what is the best solution. Therefore algorithm is able to search only through some part of the search space and each time you run the algorithm it tries a different area.
 
 <a name="wiki-simple-pics"></a>
 ## Why the converter is not able to convert even simple pictures from other 8 bit computers?
@@ -59,7 +59,7 @@ Low amount of colors does not mean that it is trivial to set them. The CPU and A
 <a name="wiki-genetic"></a>
 ## Why don't you use some other algorithm like [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm)?
 
-I've tested some other optimization techniques (Tabu Search, Genetic Algorithm, Beam Search) and the Late Acceptance Hill Climbing outperformed others.
+I've tested some other optimization techniques (Tabu Search, Genetic Algorithm, Beam Search, LAHC) and the Diversified Late Acceptance Search outperformed others.
 
 <a name="wiki-cuda"></a>
 ## Can you write a version that will use multiple threads, CUDA, open-CL, OpenMP, LibGlass, Cloud computing etc.?
@@ -135,9 +135,9 @@ It is slow, because the algorithm is slow :-) It gets much slower with CIEDE2000
 <a name="wiki-solutions"></a>
 ## Why to use more solutions with /s parameter? How many should I use?
 
-With /s=1 (default) the algorithm used is [Hill Climbing]( http://en.wikipedia.org/wiki/Hill_climbing), which provides result fast, but the result is usually far from optimal. With /s greater than 1 the Late Acceptance Hill Climbing is used which is less prone to stuck in [local maximum]( http://en.wikipedia.org/wiki/Maxima_and_minima). Basically the more solutions you will use, the better possible output you can reach:
+With /s=1 (default) the algorithm used is [Hill Climbing](http://en.wikipedia.org/wiki/Hill_climbing), which provides result fast, but the result is usually far from optimal. With /s greater than 1, the Diversified Late Acceptance Search is used which is less prone to stuck in [local maximum](http://en.wikipedia.org/wiki/Maxima_and_minima).
 
-Reasonable value for /s is 1000 to 10000.
+The DLAS algorithm is much more efficient than previous methods, so you typically need much smaller values - /s=3 to /s=5 often produces excellent results. You can use larger values (/s=10), but the improvement diminishes quickly with DLAS.
 
 <a name="wiki-banding"></a>
 ## Why the converter produces outputs with banding and visible horizontal lines?

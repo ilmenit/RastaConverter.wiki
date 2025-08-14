@@ -75,7 +75,7 @@ Low amount of colors does not mean that it is trivial to set them. The CPU and A
 <a name="genetic"></a>
 ## Why don't you use some other algorithm like [genetic algorithm](http://en.wikipedia.org/wiki/Genetic_algorithm)?
 
-I've tested some other optimization techniques (Tabu Search, Genetic Algorithm, Beam Search, LAHC) and the Diversified Late Acceptance Search outperformed others.
+I've tested some other optimization techniques (Tabu Search, Genetic Algorithm, Beam Search, LAHC) and found that each has different strengths. DLAS (Diversified Late Acceptance Search) is generally more effective for quicker conversions, while LAHC (Late Acceptance Hill Climbing) can outperform DLAS in very long runs with long history parameters.
 
 <a name="multithreading"></a>
 ## Can I use multiple threads for faster conversion?
@@ -155,19 +155,21 @@ RastaConverter supports multiple optimization algorithms:
 **DLAS (Diversified Late Acceptance Search) - Default**
 - Based on the [Diversified Late Acceptance Search](https://doi.org/10.1007/978-3-030-03991-2_29) algorithm
 - Fast convergence and good exploration
-- Excellent for most use cases
+- Excellent for most use cases and quicker conversions
 - Uses history length controlled by `/s` parameter
+- Generally moves fast early in the optimization process
 
 **LAHC (Late Acceptance Hill Climbing)**
 - Based on the [Late Acceptance Hill Climbing](https://www.sciencedirect.com/science/article/abs/pii/S0377221716305495) algorithm
 - Better for long runs and plateaus
 - Can find improvements when DLAS gets stuck
 - Good for marathon runs where you want maximum quality
+- Can outperform DLAS in very long runs with long history parameters
 
 **Algorithm selection:**
-- Use `/optimizer=dlas` (default) for most runs
-- Try `/optimizer=lahc` on marathon runs or when DLAS plateaus
-- The `/s` parameter controls history length (3-10 are reasonable for DLAS)
+- Use `/optimizer=dlas` (default) for most runs and quicker conversions
+- Try `/optimizer=lahc` on marathon runs, when DLAS plateaus, or when you want maximum quality
+- The `/s` parameter controls history length (3-10 are reasonable for DLAS, higher values may be needed for LAHC)
 
 <a name="charmode"></a>
 ## Why the converter does not use character mode to get one extra color? Or interlace? Or hires?

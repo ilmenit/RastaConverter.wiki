@@ -42,7 +42,20 @@ The problem is probably as hard as some [NP-complete]( http://en.wikipedia.org/w
 <a name="wiki-different-output"></a>
 ## Why the converter generates different output each time?
 
-The [Diversified Late Acceptance Search](https://doi.org/10.1007/978-3-030-03991-2_29) algorithm used in the converter is nondeterministic and does not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best. Why it is not deterministic? Because the [search space](http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most of the cases it is not possible to tell in reasonable time what is the best solution. Therefore algorithm is able to search only through some part of the search space and each time you run the algorithm it tries a different area.
+The converter uses advanced optimization algorithms that are nondeterministic and do not guarantee to find the optimal solution. Therefore it is better to run it a few times and to choose the output you like best.
+
+**Primary Algorithm: DLAS (Diversified Late Acceptance Search)**
+- Based on the [Diversified Late Acceptance Search](https://doi.org/10.1007/978-3-030-03991-2_29) algorithm
+- Provides fast convergence and good exploration of the search space
+- Uses history length controlled by the `/s` parameter
+
+**Alternative Algorithm: LAHC (Late Acceptance Hill Climbing)**
+- Based on the [Late Acceptance Hill Climbing](https://www.sciencedirect.com/science/article/abs/pii/S0377221716305495) algorithm
+- Better for long runs and plateaus
+- Can find improvements when DLAS gets stuck
+
+**Why nondeterministic?**
+The [search space](http://en.wikipedia.org/wiki/Candidate_solution) is huge and in most cases it is not possible to tell in reasonable time what is the best solution. The algorithms search only through some part of the search space and each time you run them, they try different areas. This nondeterministic nature actually helps avoid getting stuck in local optima.
 
 <a name="wiki-simple-pics"></a>
 ## Why the converter is not able to convert even simple pictures from other 8 bit computers?
@@ -69,14 +82,8 @@ I've tested some other optimization techniques (Tabu Search, Genetic Algorithm, 
 
 Yes! RastaConverter supports multithreading with the `/threads` parameter. The converter automatically manages worker threads for optimal performance.
 
-**Key features:**
-- Use `/threads=N` where N is the number of CPU cores
-- No upper limit on thread count (though practical limits apply)
-- Regional mutation strategy (`/mutation_strategy=regional`) can be more efficient with high thread counts
-- Cache size (`/cache`) should be increased proportionally with thread count
-- Threads work independently on different parts of the image for better exploration
-
 **Performance tips:**
+- Use `/threads=N` where N is the number of CPU cores
 - Set threads to the number of physical cores (or 1-2 less) to keep system responsive
 - Increase cache size per thread (e.g., `/cache=16` for 16MB per thread)
 - Regional mutation strategy may be better with 8+ threads to reduce mutex contention
@@ -146,11 +153,13 @@ Dual-frame mode (`/dual`) creates two alternating frames (A and B) that, when di
 RastaConverter supports multiple optimization algorithms:
 
 **DLAS (Diversified Late Acceptance Search) - Default**
+- Based on the [Diversified Late Acceptance Search](https://doi.org/10.1007/978-3-030-03991-2_29) algorithm
 - Fast convergence and good exploration
 - Excellent for most use cases
 - Uses history length controlled by `/s` parameter
 
 **LAHC (Late Acceptance Hill Climbing)**
+- Based on the [Late Acceptance Hill Climbing](https://www.sciencedirect.com/science/article/abs/pii/S0377221716305495) algorithm
 - Better for long runs and plateaus
 - Can find improvements when DLAS gets stuck
 - Good for marathon runs where you want maximum quality

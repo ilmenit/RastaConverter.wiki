@@ -226,16 +226,28 @@ Original file
 ![Original](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col.png)
 
 CIEDE2000:
+
 ![CIEDE2000](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-ciede.png)
 
 Euclidian RGB:
+
 ![Euclid](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-euclid.png)
 
 YUV:
+
 ![YUV](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-yuv.png)
 
 CIE94:
+
 ![CIE94](https://raw.github.com/ilmenit/RastaConverter/master/wiki/col-cie94.png)
+
+Oklab:
+
+![Oklab](https://github.com/user-attachments/assets/99f6d712-ce34-4bc9-9ae9-ac1bd0d67661)
+
+Rasta (custom color distance to minimize grays on mapping to Atari indexed palette):
+
+![Rasta](https://github.com/user-attachments/assets/c1755f56-139e-4d96-8f9c-5c78118701e6)
 
 <a name="knoll"></a>
 ## Why the [knoll dithering](http://bisqwit.iki.fi/story/howto/dither/jy/#PatternDitheringThePatentedAlgorithmUsedInAdobePhotoshop) is so slow?
